@@ -1,133 +1,65 @@
-<style>
-body {
-  margin: 0;
-  padding: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #1e1e2f 0%, #2a0c39 100%);
-  color: #ffffff;
+.testimonials {
+    padding: 60px 20px;
+    background-color: #f9f9f9;
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem;
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
 }
 
-.hero {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-  background: linear-gradient(135deg, #3a0c39 0%, #1e1e2f 100%);
-  text-align: center;
-  padding: 2rem;
+.testimonial-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
-.hero h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  text-shadow: 0 0 10px #000000;
+.testimonial-author {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 10px;
 }
 
-.hero p {
-  font-size: 1.2rem;
-  margin-bottom: 2rem;
+.team {
+    padding: 60px 20px;
+    background-color: #fff;
 }
 
-.hero button {
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
-  background: #ff6b6b;
-  color: #ffffff;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background 0.3s ease;
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
 }
 
-.hero button:hover {
-  background: #ff8e8e;
+.team-member img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
 }
 
-.services {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
+.team-member h3 {
+    margin: 10px 0 5px;
+    color: #333;
 }
 
-.service-card {
-  background: #2a0c39;
-  border-radius: 10px;
-  padding: 1.5rem;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-}
-
-.service-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
-}
-
-.service-card h3 {
-  margin-bottom: 1rem;
-  color: #ff6b6b;
-}
-
-.card {
-  background: #2a0c39;
-  border-radius: 10px;
-  padding: 1.5rem;
-  margin-top: 2rem;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-}
-
-.card h2 {
-  margin-bottom: 1rem;
-  color: #ff6b6b;
-}
-
-.card input, .card textarea {
-  width: 100%;
-  padding: 0.5rem;
-  margin-bottom: 1rem;
-  border: none;
-  border-radius: 5px;
-  background: #1e1e2f;
-  color: #ffffff;
-}
-
-.card button {
-  padding: 0.5rem 1rem;
-  background: #ff6b6b;
-  color: #ffffff;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-.card button:hover {
-  background: #ff8e8e;
-}
-
-footer {
-  text-align: center;
-  padding: 2rem;
-  background: #1e1e2f;
-  margin-top: 3rem;
-}
-
-footer p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: #888;
+.team-member p {
+    font-size: 0.95em;
+    color: #666;
 }
 
 /* Responsive adjustments */
-@media (max-width: 600px) {
-  .hero h1 {
-    font-size: 2rem;
-  }
+@media (max-width: 768px) {
+    .testimonial-card, .team-member {
+        padding: 15px;
+    }
 }
-</style>
+
+@media (max-width: 480px) {
+    .team-member img {
+        height: 150px;
+    }
+}

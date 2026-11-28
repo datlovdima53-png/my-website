@@ -1,77 +1,63 @@
-<script>
-// Final enhancements with animations and accessibility
-function calculate() {
-  const num1 = parseFloat(document.getElementById("num1").value);
-  const num2 = parseFloat(document.getElementById("num2").value);
-  const operation = document.getElementById("operation").value;
-  let result;
+document.addEventListener('DOMContentLoaded', () => {
+    // Calculator functionality
+    const hoursSlider = document.getElementById('hours');
+    const rateSlider = document.getElementById('rate');
+    const costDisplay = document.getElementById('cost');
 
-  // Validation and error handling
-  if (isNaN(num1) || isNaN(num2)) {
-    document.getElementById("result").textContent = "Please enter valid numbers";
-    document.getElementById("result").style.color = "#ff4d4d";
-    return;
-  }
+    function updateCost() {
+        const hours = parseFloat(hoursSlider.value);
+        const rate = parseFloat(rateSlider.value);
+        const cost = hours * rate;
+        costDisplay.textContent = `Cost: $${cost.toFixed(2)}`;
+    }
 
-  switch (operation) {
-    case "add":
-      result = num1 + num2;
-      break;
-    case "subtract":
-      result = num1 - num2;
-      break;
-    case "multiply":
-      result = num1 * num2;
-      break;
-    case "divide":
-      if (num2 === 0) {
-        document.getElementById("result").textContent = "Cannot divide by zero";
-        document.getElementById("result").style.color = "#ff4d4d";
-        return;
-      }
-      result = num1 / num2;
-      break;
-    default:
-      result = "Invalid operation";
-  }
+    hoursSlider.addEventListener('input', updateCost);
+    rateSlider.addEventListener('input', updateCost);
 
-  document.getElementById("result").textContent = "Result: " + result;
-  document.getElementById("result").style.color = "#4caf50";
-}
+    // Form validation and submission
+    const contactForm = document.getElementById('contact-form');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const messageInput = document.getElementById('message');
 
-// Form submission with validation and feedback
-document.getElementById("contactForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const message = document.getElementById("message").value.trim();
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
 
-  // Clear previous error messages
-  document.querySelectorAll(".error-message").forEach(el => el.textContent = "");
+        // Simple validation
+        if (!nameInput.value.trim()) {
+            alert('Please enter your name');
+            return;
+        }
 
-  let isValid = true;
+        if (!emailInput.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value)) {
+            alert('Please enter a valid email address');
+            return;
+        }
 
-  if (!name) {
-    document.getElementById("nameError").textContent = "Name is required";
-    isValid = false;
-  }
+        if (!messageInput.value.trim()) {
+            alert('Please enter a message');
+            return;
+        }
 
-  if (!email) {
-    document.getElementById("emailError").textContent = "Email is required";
-    isValid = false;
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    document.getElementById("emailError").textContent = "Invalid email format";
-    isValid = false;
-  }
+        // Form is valid, show success message
+        alert('Thank you! Your message has been sent.');
+        contactForm.reset();
+    });
 
-  if (!message) {
-    document.getElementById("messageError").textContent = "Message is required";
-    isValid = false;
-  }
+    // Dark mode toggle
+    const darkModeToggle = document.getElementById('dark-mode-toggle');
+    darkModeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        // Save preference to localStorage
+        if (document.body.classList.contains('dark')) {
+            localStorage.setItem('theme', 'dark');
+        } else {
+            localStorage.setItem('theme', 'light');
+        }
+    });
 
-  if (isValid) {
-    alert("Thank you for your message! We'll get back to you soon.");
-    this.reset();
-  }
+    // Apply saved theme preference
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark');
+    }
 });
-</script>
